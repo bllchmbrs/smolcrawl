@@ -76,7 +76,14 @@ async def crawl_target(target_url: str) -> List[Page]:
     # and attach it to the crawler using a decorator.
     @crawler.router.default_handler
     async def request_handler(context: BeautifulSoupCrawlingContext) -> None:
-        page = extract_from_response(context.request.url, context.http_response)
+        raw_bytes = await context.http_response.read()
+        raw_html = raw_bytes.decode("utf-8")
+        if "<title>" in raw_html:
+            title = raw_html.split("<title>")[1].split("</title>")[0]
+        else:
+            title = ""
+        content = extract_content_from_html(raw_html)
+        page = Page(url=context.request.url, title=title, content=content, raw_html=raw_html)
         if page:
             pages.append(page)
         # Extract links from the current page and add them to the crawling queue.
