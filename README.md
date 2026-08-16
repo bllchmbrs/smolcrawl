@@ -1,3 +1,5 @@
+
+
 # SmolCrawl
 
 A lightweight web crawler and indexer for creating searchable document collections from websites.
@@ -94,7 +96,7 @@ smolcrawl query my_index_name "your search query" --limit 10
 # Optionally filter by relevance score:
 # smolcrawl query my_index_name "your search query" --limit 10 --score_threshold 0.5
 ```
-Note: Querying only works for indices created with `--index-type tantivy`.
+Note: Querying only works for indices created with indices created using `--index-type tantivy`.
 
 ### Delete an Index/Collection
 
@@ -106,8 +108,8 @@ smolcrawl delete_index my_index_name
 
 SmolCrawl uses environment variables for basic configuration. You can set these in a `.env` file in the project root or export them in your shell:
 
-- `STORAGE_PATH`: Path to store index/collection data (default: `./smolcrawl-data`)
-- `CACHE_PATH`: Path for caching downloaded/processed pages (default: `./smolcrawl-data/cache`)
+- `SMOLCRAWL_STORAGE_PATH`: Path to store index/collection data (default: `./smolcrawl-data`)
+- `SMOLCRAWL_CACHE_PATH`: Path for caching downloaded/processed pages (default: `./smolcrawl-data/cache`)
 
 ## Project Structure
 
@@ -209,4 +211,3 @@ Star the repository to show support!
 - **GitHub Issues**: For bug reports, feature requests, questions.
 - **GitHub Discussions**: For broader topics and community engagement.
 - **Email**: `contact@learnbybuilding.ai` for direct assistance.
-
